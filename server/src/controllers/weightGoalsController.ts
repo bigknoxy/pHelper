@@ -40,7 +40,7 @@ export async function createWeightGoal(req: Request, res: Response) {
 
 export async function updateWeightGoal(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const parse = weightGoalSchema.safeParse(req.body)
   if (!parse.success) return res.status(400).json({ error: parse.error.issues })
   const { goalWeight, targetDate, bmiTracking } = parse.data
@@ -60,7 +60,7 @@ export async function updateWeightGoal(req: Request, res: Response) {
 
 export async function deleteWeightGoal(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const weightGoal = await db.weightGoal.findUnique({ where: { id } })
   if (!weightGoal || weightGoal.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.weightGoal.delete({ where: { id } })

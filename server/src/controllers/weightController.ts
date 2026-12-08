@@ -28,7 +28,7 @@ export async function addWeight(req: Request, res: Response) {
 
 export async function deleteWeight(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const entry = await db.weightEntry.findUnique({ where: { id } })
   if (!entry || entry.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.weightEntry.delete({ where: { id } })

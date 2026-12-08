@@ -38,7 +38,7 @@ export async function createProgressPhoto(req: Request, res: Response) {
 
 export async function updateProgressPhoto(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const parse = progressPhotoSchema.safeParse(req.body)
   if (!parse.success) return res.status(400).json({ error: parse.error.issues })
   const { date, photoUrl, note } = parse.data
@@ -57,7 +57,7 @@ export async function updateProgressPhoto(req: Request, res: Response) {
 
 export async function deleteProgressPhoto(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const photo = await db.progressPhoto.findUnique({ where: { id } })
   if (!photo || photo.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.progressPhoto.delete({ where: { id } })
