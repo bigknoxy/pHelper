@@ -79,6 +79,8 @@ export default function LoginForm(): React.ReactElement {
   }
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Intentionally strips ASCII control characters from user input
+    // eslint-disable-next-line no-control-regex
     const sanitized = e.target.value.replace(/[\u0000-\u001F\u007F]/g, '').trim()
     setEmail(sanitized)
     const err = validateEmail(sanitized)

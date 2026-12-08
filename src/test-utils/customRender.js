@@ -24,5 +24,7 @@ export function customRender(ui, options) {
 export function render(ui, options) {
     return customRender(ui, options);
 }
+// Re-exported so tests can import everything from this helper
+// eslint-disable-next-line react-refresh/only-export-components
 export * from '@testing-library/react';
 export default customRender;

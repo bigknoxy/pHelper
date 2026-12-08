@@ -6,7 +6,7 @@ import { QueryClientWrapper } from './queryClient'
 import theme from '../theme'
 
 // Basic custom render helper that wraps a UI with AuthContext and ChakraProvider
-export function customRender(ui: React.ReactElement, options?: { authValue?: Partial<any> }) {
+export function customRender(ui: React.ReactElement, options?: { authValue?: Partial<Record<string, unknown>> }) {
   const { authValue } = options || {}
   const defaultAuth = {
     userId: null,
@@ -30,10 +30,12 @@ export function customRender(ui: React.ReactElement, options?: { authValue?: Par
 }
 
 // Provide a render wrapper so tests can import { render } from this file
-export function render(ui: React.ReactElement, options?: any) {
+export function render(ui: React.ReactElement, options?: Parameters<typeof customRender>[1]) {
   return customRender(ui, options)
 }
 
+// Re-exported so tests can import everything from this helper
+// eslint-disable-next-line react-refresh/only-export-components
 export * from '@testing-library/react'
 
 export default customRender

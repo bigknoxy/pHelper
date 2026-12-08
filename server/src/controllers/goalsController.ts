@@ -86,7 +86,7 @@ export async function createGoal(req: Request, res: Response) {
 
 export async function updateGoal(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
 
   try {
     const parse = updateGoalSchema.safeParse(req.body)
@@ -129,7 +129,7 @@ export async function updateGoal(req: Request, res: Response) {
 
 export async function deleteGoal(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
 
   try {
     // Check if goal exists and belongs to user

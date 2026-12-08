@@ -29,7 +29,7 @@ export async function addTask(req: Request, res: Response) {
 
 export async function deleteTask(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const task = await db.task.findUnique({ where: { id } })
   if (!task || task.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.task.delete({ where: { id } })

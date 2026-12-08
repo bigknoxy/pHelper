@@ -40,7 +40,7 @@ export async function createBodyComposition(req: Request, res: Response) {
 
 export async function updateBodyComposition(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const parse = bodyCompositionSchema.safeParse(req.body)
   if (!parse.success) return res.status(400).json({ error: parse.error.issues })
   const { date, bodyFat, muscleMass, measurements } = parse.data
@@ -60,7 +60,7 @@ export async function updateBodyComposition(req: Request, res: Response) {
 
 export async function deleteBodyComposition(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const composition = await db.bodyComposition.findUnique({ where: { id } })
   if (!composition || composition.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.bodyComposition.delete({ where: { id } })

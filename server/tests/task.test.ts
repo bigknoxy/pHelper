@@ -3,7 +3,7 @@ import app from '../src/app'
 
 import { TextEncoder } from 'util'
 if (typeof global.TextEncoder === 'undefined') {
-  global.TextEncoder = TextEncoder as any
+  global.TextEncoder = TextEncoder as unknown as typeof global.TextEncoder
 }
 
 describe('Task endpoints', () => {

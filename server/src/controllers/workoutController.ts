@@ -29,7 +29,7 @@ export async function addWorkout(req: Request, res: Response) {
 
 export async function deleteWorkout(req: Request, res: Response) {
   const userId = req.userId as string
-  const { id } = req.params
+  const id = req.params.id as string
   const workout = await db.workout.findUnique({ where: { id } })
   if (!workout || workout.userId !== userId) return res.status(404).json({ error: 'Not found' })
   await db.workout.delete({ where: { id } })
